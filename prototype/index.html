@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Слайдер — прототипи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../index.html">← До вибору версії</a>
+
+  <div id="slider">
+    <div class="slide" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+      <h2>Слайд 1</h2>
+      <p>Свайпни або перетягни мишею</p>
+    </div>
+    <div class="slide" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
+      <h2>Слайд 2</h2>
+      <p>Стрілки ← → на клавіатурі</p>
+    </div>
+    <div class="slide" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
+      <h2>Слайд 3</h2>
+      <p>Пробіл — пауза / відновлення</p>
+    </div>
+    <div class="slide" style="background: linear-gradient(135deg, #43e97b, #38f9d7)">
+      <h2>Слайд 4</h2>
+      <p>Клікни на індикатор унизу</p>
+    </div>
+    <div class="slide" style="background: linear-gradient(135deg, #fa709a, #fee140)">
+      <h2>Слайд 5</h2>
+      <p>Версія на прототипах</p>
+    </div>
+  </div>
+
+  <script src="slider.js"></script>
+  <script>
+    const mySlider = { __proto__: swipeSlider };
+
+    mySlider.init('#slider', {
+      interval: 3000,
+      showIndicators: true,
+      swipeThreshold: 50
+    });
+  </script>
+</body>
+</html>
