@@ -3,39 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Слайдер</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Слайдер — вибір версії</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #1e1e2f;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 40px);
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 28px;
+      border-radius: 16px;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+      outline: none;
+    }
+
+    .card--prototype {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .card--class {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .card h2 {
+      font-size: 24px;
+    }
+
+    .card p {
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .card span {
+      margin-top: auto;
+      padding-top: 10px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-<div class="slider" id="slider" tabindex="0">
-  <div class="slider__track">
-    <div class="slide" style="background: linear-gradient(135deg, #667eea, #764ba2)">
-      <h2>Слайд 1</h2>
-      <p>Перший слайд</p>
-    </div>
-    <div class="slide" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
-      <h2>Слайд 2</h2>
-      <p>Другий слайд</p>
-    </div>
-    <div class="slide" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
-      <h2>Слайд 3</h2>
-      <p>Третій слайд</p>
-    </div>
-    <div class="slide" style="background: linear-gradient(135deg, #43e97b, #38f9d7)">
-      <h2>Слайд 4</h2>
-      <p>Четвертий слайд</p>
-    </div>
+  <h1>Оберіть версію слайдера</h1>
+
+  <div class="cards">
+    <a class="card card--prototype" href="prototype/index.html">
+      <h2>Прототипи</h2>
+      <p>Звичайні об'єкти та наслідування через <code>__proto__</code>.</p>
+      <span>Запустити →</span>
+    </a>
+
+    <a class="card card--class" href="class/index.html">
+      <h2>Класи</h2>
+      <p><code>class</code>, <code>extends</code>, <code>super</code>. Додатково: пауза при наведенні миші.</p>
+      <span>Запустити →</span>
+    </a>
   </div>
-
-  <button class="slider__btn slider__btn--prev" aria-label="Попередній">❮</button>
-  <button class="slider__btn slider__btn--next" aria-label="Наступний">❯</button>
-
-  <div class="slider__controls">
-    <div class="slider__dots"></div>
-    <button class="slider__pause" aria-label="Пауза">❚❚</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
