@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMDb LiveSearch — Пошук фільмів</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <h1>🎬 КіноПошук Live</h1>
+    <p class="subtitle">Введіть назву фільму або серіалу англійською (наприклад, <em>Inception</em>, <em>Matrix</em>, <em>Batman</em>)</p>
+
+    <div class="search-box">
+      <input
+              type="text"
+              id="searchInput"
+              placeholder="Почніть вводити назву..."
+              autocomplete="off"
+              aria-label="Пошук фільмів"
+      >
+      <button id="clearBtn" class="clear-btn" title="Очистити" hidden>&times;</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="statusMessage" class="status-message">
+    Введіть щонайменше 3 символи для початку пошуку...
+  </div>
+
+  <section id="resultsGrid" class="results-grid" aria-live="polite"></section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
