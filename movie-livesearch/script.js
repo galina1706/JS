@@ -1,6 +1,3 @@
-const API_KEY = '5b877cfe';
-const BASE_URL = 'https://www.omdbapi.com/';
-
 const searchInput = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearBtn');
 const statusMessage = document.getElementById('statusMessage');
